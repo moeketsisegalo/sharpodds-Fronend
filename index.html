@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>African Football Pulse</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+/* BANKER SECTION */
+.banker-section {
+  padding: 20px 8%;
+}
+
+.banker-card {
+  background: linear-gradient(
+    90deg,
+    #0f1f1f,
+    #122727
+  );
+
+  border: 1px solid #1d3a3a;
+
+  border-radius: 16px;
+
+  padding: 20px 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+  box-shadow: 0 0 20px rgba(53, 224, 211, 0.1);
+}
+
+.banker-left {
+  color: #35e0d3;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.banker-middle {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.banker-right {
+  background: #35e0d3;
+  color: black;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+/* GLOW EFFECTS */
+
+/* Prediction Cards Glow */
+.prediction-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.prediction-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -50%;
+
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(
+    circle,
+    rgba(53, 224, 211, 0.15) 0%,
+    transparent 70%
+  );
+
+  transform: scale(0);
+
+  transition: 0.5s ease;
+}
+
+.prediction-card:hover::before {
+  transform: scale(1);
+}
+
+.prediction-card:hover {
+  transform: translateY(-8px);
+  border-color: #35e0d3;
+
+  box-shadow:
+    0 0 15px rgba(53, 224, 211, 0.25),
+    0 0 30px rgba(53, 224, 211, 0.15);
+}
+
+/* Blog Cards Glow */
+.blog-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -50%;
+
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(
+    circle,
+    rgba(53, 224, 211, 0.12) 0%,
+    transparent 70%
+  );
+
+  transform: scale(0);
+
+  transition: 0.5s ease;
+}
+
+.blog-card:hover::before {
+  transform: scale(1);
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #35e0d3;
+
+  box-shadow:
+    0 0 15px rgba(53, 224, 211, 0.2),
+    0 0 30px rgba(53, 224, 211, 0.1);
+}
+
+/* Button Glow */
+.hero-btn,
+.featured-btn,
+.banker-right {
+  transition: 0.3s ease;
+}
+
+.hero-btn:hover,
+.featured-btn:hover,
+.banker-right:hover {
+  box-shadow:
+    0 0 12px rgba(53, 224, 211, 0.6),
+    0 0 24px rgba(53, 224, 211, 0.4);
+
+  transform: translateY(-3px);
+}
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #071212;
+      color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background: #081818;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #1d3a3a;
+    }
+
+    .logo img {
+      width: 180px;
+      max-width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #35e0d3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #35e0d3;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1600&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      align-items: center;
+
+      padding: 0 8%;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero span {
+      color: #35e0d3;
+    }
+
+    .hero p {
+      color: #b8dede;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #35e0d3;
+      color: black;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #35e0d3;
+    }
+
+    /* PREDICTIONS */
+    .predictions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .prediction-card {
+      background: #0f1f1f;
+      padding: 25px;
+      border-radius: 16px;
+      border: 1px solid #1d3a3a;
+      transition: 0.3s;
+    }
+
+    .prediction-card:hover {
+      transform: translateY(-6px);
+      border-color: #35e0d3;
+    }
+
+    .match {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .prediction {
+      color: #35e0d3;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .details {
+      color: #bfbfbf;
+      margin-bottom: 8px;
+    }
+
+    /* BLOG POSTS */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .blog-card {
+      background: #0f1f1f;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1d3a3a;
+      transition: 0.3s;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: #35e0d3;
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .blog-content {
+      padding: 20px;
+    }
+
+    .blog-content h3 {
+      margin-bottom: 12px;
+    }
+
+    .blog-content p {
+      color: #b8dede;
+      font-size: 0.95rem;
+    }
+
+    /* ABOUT */
+    .about {
+      background: #0f1f1f;
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid #1d3a3a;
+    }
+
+    .about p {
+      color: #b8dede;
+      margin-top: 15px;
+      max-width: 800px;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #b8dede;
+      margin-top: 10px;
+    }
+
+    .socials {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      background: #0f1f1f;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: 1px solid #1d3a3a;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      border-color: #35e0d3;
+      color: #35e0d3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #081818;
+      color: #888;
+      margin-top: 40px;
+    }
+
+    /* MOBILE */
+    @media(max-width: 768px) {
+
+      nav {
+        padding: 18px 5%;
+      }
+
+      .logo img {
+        width: 140px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+
+        background: #081818;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+
+        padding: 30px 0;
+
+        border-top: 1px solid #1d3a3a;
+
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+
+        transition: 0.3s ease;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 120px 5% 80px;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .socials {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .socials a {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+
+      .blog-card img {
+        height: 200px;
+      }
+    }
+    /* LIVE MATCHES */
+
+.live-matches {
+  padding: 25px 8%;
+  background: #081818;
+  border-bottom: 1px solid #1d3a3a;
+}
+
+.live-header {
+  color: #35e0d3;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.matches-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.match-card {
+  background: #0f1f1f;
+  border: 1px solid #1d3a3a;
+  border-radius: 14px;
+  padding: 20px;
+  transition: 0.3s ease;
+}
+
+.match-card:hover {
+  border-color: #35e0d3;
+
+  box-shadow:
+    0 0 12px rgba(53, 224, 211, 0.3);
+}
+
+.match-teams {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.match-status {
+  color: #35e0d3;
+  margin-bottom: 8px;
+}
+
+.match-time {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+
+    <div class="logo">
+      <img src="images /ChatGPT Image May 13, 2026, 10_10_39 AM.png" alt="SharpOdds Logo">
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#">Home</a>
+      <a href="#predictions">Predictions</a>
+      <a href="#posts">Posts</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+  </nav>
+<!-- LIVE MATCHES -->
+<section class="live-matches">
+
+    <div class="live-header">
+      🔴 LIVE FOOTBALL MATCHES
+    </div>
+  
+    <div id="matches-container" class="matches-container">
+  
+      Loading matches...
+  
+    </div>
+  
+  </section>
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Daily Football <span>Predictions</span> & Match Insight
+      </h1>
+
+      <p>
+        Straight win picks, accumulators, correct scores and football betting insight from top leagues around the world.
+      </p>
+
+      <a href="#predictions" class="hero-btn">
+        View Predictions
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PREDICTIONS -->
+  <section id="predictions">
+
+    <h2 class="section-title">
+      Today's Predictions
+    </h2>
+
+    <div class="predictions-grid">
+
+      <div class="prediction-card">
+        <div class="match">Real Madrid vs Real Oviedo</div>
+        <div class="prediction">Prediction: Real Madrid Win</div>
+        <div class="details">Odds: 2.24</div>
+        <div class="details">Confidence: ★★★★☆</div>
+        <div class="details">Kick Off: 21:30</div>
+      </div>
+
+      <div class="prediction-card">
+        <div class="match">Valencia CF vs Rayo Vallecano de Madrid</div>
+        <div class="prediction">Prediction: Valencia CF or Rayo Vallecano de Madrid(Double chance)</div>
+        <div class="details">Odds: 1.36</div>
+        <div class="details">Confidence: ★★★★★</div>
+        <div class="details">Kick Off: 19:00</div>
+      </div>
+
+      <div class="prediction-card">
+        <div class="match">Girona FC vs Real Sociedad de Fútbol</div>
+        <div class="prediction">Prediction: Girona FC Win</div>
+        <div class="details">Odds: 1.87</div>
+        <div class="details">Confidence: ★★★★☆</div>
+        <div class="details">Kick Off: 20:00</div>
+      </div>
+
+      <div class="prediction-card">
+        <div class="match">Chapecoense-SC vs Botafogo RJ</div>
+        <div class="prediction">Prediction: BTTS</div>
+        <div class="details">Odds: 1.76</div>
+        <div class="details">Confidence: ★★★☆☆</div>
+        <div class="details">Kick Off: 23:00</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- POSTS -->
+<section id="posts">
+
+  <h2 class="section-title">
+    Latest Posts
+  </h2>
+
+  <div class="blog-grid">
+
+    <!-- POST 1 -->
+    <a href="posts/arsenal-week.html" class="blog-link">
+
+      <div class="blog-card">
+
+        <img src="https://i.guim.co.uk/img/media/63664f082286e97a3f26b1a6c6bf1b4b5e8be6fa/0_0_4157_2818/master/4157.jpg?width=1020&dpr=1&s=none&crop=none">
+
+        <div class="blog-content">
+
+          <h3>
+            Why Arsenal Look Strong This Week
+          </h3>
+
+          <p>
+            Arsenal continue dominating possession and creating chances consistently at home.
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+
+    <!-- POST 2 -->
+    <a href="posts/accumulator-picks.html" class="blog-link">
+
+      <div class="blog-card">
+
+        <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="blog-content">
+
+          <h3>
+            How To Choose Smarter Football Bets
+          </h3>
+
+          <p>
+            
+            Barcelona’s latest La Liga outing ended in disappointment after a narrow 1-0 defeat against Alavés.
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+
+    <!-- POST 3 -->
+    <a href="posts/psl-matches.html" class="blog-link">
+
+      <div class="blog-card">
+
+        <img src="https://beta.sbnation.com/upload/d2fc1487-4c70-48d9-a20f-70fc436b2765">
+
+        <div class="blog-content">
+
+          <h3>
+           Barcelona Suffer Defeat 
+          </h3>
+
+          <p>
+            Barcelona Suffer Defeat But Young Defender Impresses On Debut
+          </p>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+
+    <h2 class="section-title">
+      Contact
+    </h2>
+
+    <p>
+      Follow us on social media for daily football predictions and updates.
+    </p>
+
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Telegram</a>
+      <a href="#">WhatsApp Channel</a>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 SharpOdds. All Rights Reserved.Developed by TheDebuggers
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    // Toggle menu
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu after clicking a nav item
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+  <script src="test.js"></script>
+</body>
+
+</html>
